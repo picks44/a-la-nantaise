@@ -24,11 +24,17 @@ fi
 for skill_dir in .claude/skills/*/; do
     [[ -d "$skill_dir" ]] || continue
     name=$(basename "$skill_dir"); skill_md="${skill_dir}SKILL.md"
-    [[ -f "$skill_md" ]] || { warn "missing $skill_md"; continue; }
+    if [[ ! -f "$skill_md" ]]; then
+        if [[ "$name" == update-agent-instructions ]] && [[ -d "${skill_dir}scripts" ]]; then
+            continue
+        fi
+        warn "missing $skill_md"
+        continue
+    fi
     fm=$(awk 'NR==1{next} /^---$/{exit} {print}' "$skill_md")
     lines=$(wc -l < "$skill_md" | tr -d ' '); words=$(wc -w < "$skill_md" | tr -d ' ')
     emit "skill_${name}_lines" "$lines"; emit "skill_${name}_words" "$words"
-    fm_name=$(awk '/^name:/{sub(/^name:[[:space:]]*/,""); gsub(/"/,""); print; exit}' <<<"$fm")
+    fm_name=$(awk '/^name:/{sub(/^name:[[:space:]]*/,""); gsub(/["\047]/,""); print; exit}' <<<"$fm")
     [[ "$fm_name" == "$name" ]] || warn "$name frontmatter name=$fm_name"
     if grep -q '^disable-model-invocation: *true' <<<"$fm"; then
         grep -qx 'Run this procedure only when the user explicitly asks for it.' "$skill_md" || warn "$name missing procedure guard line"
@@ -45,8 +51,23 @@ for skill_dir in .claude/skills/*/; do
     fi
     while IFS= read -r glob; do
         [[ -z "$glob" ]] && continue
-        [ -n "$(git ls-files "$glob" 2>/dev/null | head -1)" ] || warn "$name dead glob: $glob"
-    done < <(awk '/^paths:/{p=1;next} p && /^  - /{gsub(/^  - /,""); gsub(/"/,""); print; next} p && /^[^ ]/{p=0}' <<<"$fm")
+        matched=""
+        sub=$(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' 2>/dev/null | awk '{print $2}' | while read -r sp; do [[ "$glob" == "$sp"/* ]] && { echo "$sp"; break; }; done)
+        if [[ -n "$sub" ]]; then
+            [[ -d "$sub" ]] && matched=submodule
+        else
+            for g in $(eval "echo ${glob//\*/\\*}" 2>/dev/null || echo "$glob"); do
+                g=${g//\\/}
+                if [[ "$g" == *'*'* || "$g" == *'?'* || "$g" == *'['* ]]; then
+                    matched=$(git ls-files -- ":(glob)$g" 2>/dev/null | head -1)
+                else
+                    matched=$(git ls-files -- "$g" 2>/dev/null | head -1)
+                fi
+                [ -n "$matched" ] && break
+            done
+        fi
+        [ -n "$matched" ] || warn "$name dead glob: $glob"
+    done < <(awk '/^paths:/{p=1;next} p && /^  - /{gsub(/^  - /,""); gsub(/["\047]/,""); print; next} p && /^[^ ]/{p=0}' <<<"$fm")
     for f in "$skill_dir"references/* "$skill_dir"scripts/*; do
         [[ -e "$f" ]] || continue
         rel=${f#"$skill_dir"}
@@ -60,7 +81,7 @@ if [[ -f AGENTS.md ]]; then
         sk=$(printf '%s' "$sk" | tr -d '` ')
         [[ -f ".claude/skills/$sk/SKILL.md" ]] || { warn "Skills index row without skill: $sk"; continue; }
         fm=$(awk 'NR==1{next} /^---$/{exit} {print}' ".claude/skills/$sk/SKILL.md")
-        plist=$(awk '/^paths:/{p=1;next} p && /^  - /{gsub(/^  - /,""); gsub(/"/,""); print; next} p && /^[^ ]/{p=0}' <<<"$fm")
+        plist=$(awk '/^paths:/{p=1;next} p && /^  - /{gsub(/^  - /,""); gsub(/["\047]/,""); print; next} p && /^[^ ]/{p=0}' <<<"$fm")
         while IFS= read -r p; do
             [[ -z "$p" ]] && continue
             grep -qxF -- "$p" <<<"$plist" || warn "Skills index path not in $sk paths: $p"
