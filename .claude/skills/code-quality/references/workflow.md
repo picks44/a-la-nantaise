@@ -1,7 +1,3 @@
----
-description: Diagnostic qualité et correctifs ciblés, sans évolution produit
----
-
 # Code quality
 
 Renforce lint, types, tests et lisibilité. Pas de feature, pas de bump, pas de changement métier.
@@ -36,7 +32,7 @@ Fichiers du périmètre, plus un test existant cassé par ce correctif. Pas de n
 ## Procédure
 
 1. `git status`. Ne pas modifier un fichier déjà sale hors périmètre.
-2. Lire les règles `00` à `50` qui matchent le périmètre.
+2. Lire `AGENTS.md` et les skills de domaine du périmètre listées dans l’index §8.
 3. Choisir les gates. Build seulement si le graphe Vite, la PWA ou un import de build est en cause, ou si l’utilisateur le demande. En `dry-run`, annoncer les fichiers générés avant de lancer.
 4. Défaut : corriger un échec de gate ou un défaut local prouvé. Relancer la gate.
 5. `dry-run` : décrire le correctif, ne pas l’écrire.

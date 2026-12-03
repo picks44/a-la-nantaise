@@ -1,25 +1,21 @@
 ---
-description: Deux stacks Supabase, scripts locaux et sync Fixture Download
-globs:
+name: stacks-scripts-sync
+description: "Utiliser lorsque vous modifiez les stacks Supabase, les scripts locaux ou la sync Fixture Download."
+paths:
   - "scripts/**"
-  - "supabase/functions/**"
   - "supabase-test/**"
   - "supabase/config.toml"
-  - "supabase/maintenance/**"
   - "supabase/schedule_fixture_sync.example.sql"
-alwaysApply: false
+  - "supabase/functions/**"
+  - "supabase/maintenance/**"
+  - "supabase/functions/sync-fc-nantes/**"
 ---
 
-# Stacks, scripts, sync
-
-## Cibles
+## Critical rules
 
 - Dev : `project_id` `a-la-nantaise`, API `127.0.0.1:54321`, Postgres `54322`, conteneur `supabase_db_a-la-nantaise`.
 - Test : `a-la-nantaise-test`, API `55321`, Postgres `55322`, workdir `supabase-test/`. Pas de seed. Migrations = `supabase/migrations/`.
 - Garde-fous : `scripts/supabase-dev-guards.mjs`, `scripts/supabase-test-shared.mjs`. Refuser `--linked`, une URL distante, la stack opposée et `CLI_INFLUENCING_ENV_VARS`.
-
-## Effets des scripts
-
 - `npm run dev` : Vite seul.
 - `npm run test:sql:local` : peut démarrer et reset la stack **test**.
 - `npm run db:setup:realistic` : reset **dev** puis JSON figé `tests/fixtures/ligue-2-2026-fc-nantes.json`.
@@ -27,10 +23,16 @@ alwaysApply: false
 - `db:seed:predictions:local` : après le setup réaliste, par `external_id`, sans UUID de match en dur.
 - Ne pas copier `supabase/.temp/` vers `supabase-test/`.
 
-## Edge sync
+## Detail
 
-`sync-fc-nantes` écrit par RPC admin. Le cron documenté dans `schedule_fixture_sync.example.sql` passe par Vault (`project_url`, `function_anon_key`, `fixture_sync_admin_code`) puis une session. Ne pas y mettre de `service_role` frontend. Ne pas réintroduire API-Football.
+Avant d’explorer le code sur ce périmètre, lisez `references/rule-body.md` en entier.
 
-L’exemple prévoit un job quotidien `15 5 * * *` et un job conditionnel `*/15` via `fixture_result_sync_is_needed` (kickoff confirmé + 105 min). L’état réel de `pg_cron` n’est pas dans le dépôt : ne pas le traiter comme vérifié.
+## Files in scope
 
-Push : règle `40`.
+Chemins du frontmatter `paths` et sections « Où intervenir » / équivalent dans `references/rule-body.md`.
+
+## Related skills
+
+- `postgres-rpc`
+- `pwa-push`
+- `tests-ci-vercel`

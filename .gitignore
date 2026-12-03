@@ -37,3 +37,8 @@ pnpm-lock.yaml
 
 # Local tooling
 .tmp-venv/
+
+# Claude Code local overrides
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/

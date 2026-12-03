@@ -1,30 +1,3 @@
----
-description: PWA shell-only et Web Push
-globs:
-  - "vite.config.ts"
-  - "public/push-events.js"
-  - "src/lib/push.ts"
-  - "src/lib/vapid.ts"
-  - "src/lib/pwa.ts"
-  - "src/lib/pushReminderBanner.ts"
-  - "src/hooks/usePwaInstall.ts"
-  - "src/hooks/usePwaUpdate.ts"
-  - "src/hooks/usePushReminderBanner.ts"
-  - "src/hooks/useOnlineStatus.ts"
-  - "src/components/PwaUpdateBanner.tsx"
-  - "src/components/PwaOfflineBanner.tsx"
-  - "src/components/PwaInstallSection.tsx"
-  - "src/components/PushReminderBanner.tsx"
-  - "src/components/PushNotificationsSection.tsx"
-  - "supabase/functions/send-prediction-reminders/**"
-  - "supabase/functions/_shared/webPush.ts"
-  - "supabase/functions/_shared/pushSmokeTest.ts"
-  - "supabase/functions/_shared/pushReminderPlanner.ts"
-  - "supabase/functions/_shared/pushServiceError.ts"
-  - "supabase/schedule_push_reminders.example.sql"
-alwaysApply: false
----
-
 # PWA et push
 
 ## Cache (PR #6)

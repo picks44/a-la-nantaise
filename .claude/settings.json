@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/backup.sql)",
+      "Read(**/db-dump-*.sql)",
+      "Read(**/db-dump-*.sql.gz)",
+      "Edit(**/.env)",
+      "Edit(**/.env.local)",
+      "Edit(**/.env.*.local)",
+      "Edit(**/backup.sql)",
+      "Edit(**/db-dump-*.sql)",
+      "Edit(**/db-dump-*.sql.gz)"
+    ]
+  }
+}

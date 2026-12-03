@@ -1,7 +1,3 @@
----
-description: Audit des dépendances npm et plan par lots, sans application par défaut
----
-
 # Update stack
 
 Dépendances npm de ce dépôt unique, par lots.

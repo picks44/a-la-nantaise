@@ -1,7 +1,3 @@
----
-description: Préparation release par voies, sans publication par défaut
----
-
 # MEP
 
 Ce dépôt n’a pas de procédure de release versionnée (version `0.0.0`, pas de tag, pas de CHANGELOG, pas de workflow de deploy). Le mode par défaut ne publie rien et ne comble pas ce vide.

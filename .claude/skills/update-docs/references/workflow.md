@@ -1,7 +1,3 @@
----
-description: Rapproche le README et .env.example de l’implémentation
----
-
 # Update docs
 
 Aligne la documentation versionnée sur le code. Ne réécrit pas le produit.

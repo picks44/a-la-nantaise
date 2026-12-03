@@ -1,19 +1,3 @@
----
-description: Gates, CI, lockfile, TypeScript, secrets et Vercel
-globs:
-  - "tests/**"
-  - ".github/**"
-  - "vercel.json"
-  - ".env.example"
-  - "package.json"
-  - "package-lock.json"
-  - "tsconfig.json"
-  - "tsconfig.app.json"
-  - "tsconfig.node.json"
-  - ".oxlintrc.json"
-alwaysApply: false
----
-
 # Qualité et déploiement
 
 ## Ce que les commandes écrivent

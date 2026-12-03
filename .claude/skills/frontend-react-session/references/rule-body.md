@@ -1,13 +1,3 @@
----
-description: Parcours React, session client, erreurs et styles
-globs:
-  - "src/**/*.ts"
-  - "src/**/*.tsx"
-  - "src/index.css"
-  - "index.html"
-alwaysApply: false
----
-
 # Frontend
 
 ## Où intervenir
@@ -26,7 +16,7 @@ Phases : `loading`, `needs_code`, `needs_player`, `needs_pin`, `needs_pin_change
 
 ## Parcours à préserver
 
-- Home charge saison, matchs, pronos et classement live (`loadHomeBundle`), puis le récap de la journée de référence. Sauvegarde via `upsertPrediction`. Refus client supplémentaire : carte primaire `live` ou `awaiting_result`, ou navigateur hors ligne. Pas de file d’attente de pronos (PR #6). Le verrou qui fait foi reste SQL (règle `20`).
+- Home charge saison, matchs, pronos et classement live (`loadHomeBundle`), puis le récap de la journée de référence. Sauvegarde via `upsertPrediction`. Refus client supplémentaire : carte primaire `live` ou `awaiting_result`, ou navigateur hors ligne. Pas de file d’attente de pronos (PR #6). Le verrou qui fait foi reste SQL (skill `postgres-rpc`).
 - Horloge Home : 1 s. Calendrier : 30 s. Les deux pages, plus le classement, passent par `attachSoftPageRefresh` : focus, pageshow, online, visibility, coalescence. Poll réseau 30 s seulement si un résultat officiel est attendu (`shouldPollForOfficialResult`). En refresh `soft`, une erreur ne vide pas les données déjà là.
 - Timeout de page : 20 s (`PAGE_LOAD_TIMEOUT_MS`). Reveal : 15 s, requestId, annulation (`matchGroupRevealState.ts`).
 - Calendrier : onglets À venir / Terminés. Reveal préchargé pour les statuts UI `locked` et `finished` encore idle. `?match=` ouvre le détail seulement pour `finished` ou `locked`, et pas pour le prochain match ouvert (`shouldOpenDetailsForDeepLink`). La dernière rencontre terminée s’ouvre par défaut.
@@ -38,4 +28,4 @@ Phases : `loading`, `needs_code`, `needs_player`, `needs_pin`, `needs_pin_change
 
 ## Vérifier
 
-`npm run typecheck` écrit des `tsbuildinfo` sous `node_modules/.tmp/`. `npm run lint` et `npm test` ne modifient pas les sources. Si le contrat RPC change, aligner le test `tests/` ciblé et la règle `20`.
+`npm run typecheck` écrit des `tsbuildinfo` sous `node_modules/.tmp/`. `npm run lint` et `npm test` ne modifient pas les sources. Si le contrat RPC change, aligner le test `tests/` ciblé et la skill `postgres-rpc`.

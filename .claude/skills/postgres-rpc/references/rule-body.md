@@ -1,13 +1,3 @@
----
-description: Migrations, asserts de session, search_path et grants SQL
-globs:
-  - "supabase/migrations/**/*.sql"
-  - "supabase/tests/**/*.sql"
-  - "supabase/seed.sql"
-  - "supabase/seed-dev-predictions.sql"
-alwaysApply: false
----
-
 # Postgres et RPC
 
 ## Où intervenir
@@ -55,4 +45,4 @@ Ces constats viennent de l’ordre des fichiers SQL, pas d’un catalogue exécu
 
 ## Vérifier
 
-Diff migrations, tests SQL ou signature RPC : `npm run test:sql:local` reset la stack test (règle `30`). Ce n’est pas une lecture seule.
+Diff migrations, tests SQL ou signature RPC : `npm run test:sql:local` reset la stack test (skill `stacks-scripts-sync`). Ce n’est pas une lecture seule.
