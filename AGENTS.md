@@ -8,7 +8,7 @@
 - Le navigateur ne reçoit que la clé anon. L’accès direct aux tables est retiré (RLS sans policy, `REVOKE` dans `20260803100000_init.sql`).
 - Calendrier officiel : Fixture Download. Ne pas réintroduire API-Football (retrait `20260804193000`, commit `f42e3cd`).
 - UI en français. Ne pas committer ni afficher un secret.
-- Le détail session côté client est dans la règle `10`. Le détail grants, `search_path` et asserts est dans la règle `20`.
+- Le détail session côté client est dans la skill `frontend-react-session`. Le détail grants, `search_path` et asserts est dans la skill `postgres-rpc`.
 - Vérifier `package.json`, `package-lock.json` et `.nvmrc` avant de citer une version. Repères : Node `>=22.12.0` (`.nvmrc` = `22`), npm `11.17.0`, React 19, Vite 8, TypeScript 6, Tailwind 4, React Router 7, `@supabase/supabase-js` 2, oxlint. `pnpm-lock.yaml` est ignoré.
 - Routes dans `src/App.tsx` : `/`, `/calendrier`, `/classement`, `/parametres`, `/admin` (lazy, hors shell). Règles : `10` frontend, `20` SQL, `30` stacks et sync, `40` PWA/push, `50` qualité et déploiement.
 
